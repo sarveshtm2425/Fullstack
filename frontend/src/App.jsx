@@ -10,9 +10,10 @@ import Dashboard from './pages/dashboard'
 import Register from './pages/register'
 import Login from './pages/login'
 import Admin from './pages/Admin/Adminlayout'
-import AdminDashboard from './pages/Admin/dashboard'
+
 import Details from './pages/Admin/details'
 import Settings from './pages/Admin/settings'
+import AdminDashboard from './pages/admin/dashboard'
 
 function App() {
   
