@@ -13,7 +13,7 @@ function Dashboard() {
     const [count, setCount]=useState(0);
     useEffect(()=>{
         setUserdata(location.state)
-        console.log(userdata    )
+        console.log(userdata)
     },)
 
     const checkendpoint = async () =>{

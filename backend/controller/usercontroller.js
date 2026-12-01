@@ -1,20 +1,20 @@
 const User = require("../models/user")
-
+const bcrypt =  require("bcrypt")
 
 const registerUser = async(req,res) =>{
     try{
         const {name, email , password, age}=req.body
 
-        if(!name|| !email || !password||!age){
+        /* if(!name|| !email || !password||!age){
             return res.status(400).json({
                 success:false,
                 message:"Fields are missing",
                 
             })
         }
-
+*/
         const existinguser = await User.findOne({email})
-        if(existinguser){
+  /*      if(existinguser){
             return res.status(409).json({
                 success:false,
                 message:"user already exists",
@@ -22,11 +22,13 @@ const registerUser = async(req,res) =>{
                 
             })
         }
-
+*/
+           
+        const hashpassword =  await bcrypt.hash(password,10);
         const data = new User({
             name,
             email,
-            password,
+            password: hashpassword,
             age
         })
 
@@ -36,8 +38,21 @@ const registerUser = async(req,res) =>{
             message: "Data stored successfully",
             data: data
         })
-
     }catch(error){
+        
+        if(error.name ==="ValidationError"){
+            return res.status(400).json({
+                success:false,
+                message: error.message
+            })
+        }
+        if(error.code===11000){
+            return res.status(409).json({
+                success:false,
+                message:"email already exist"
+            })
+        }
+
         res.status(500).json({
             success:false,
             message: "Registration failed",
@@ -50,13 +65,14 @@ const loginUser = async(req,res)=>{
     try{
         const {email, password}=req.body;
         const user = await User.findOne({email})
+        const validpassword = await bcrypt.compare(password,user.password)
         if(!user){
             return res.status(400).json({
                 success : false,
                 message : "no user id found"
             })
         }
-        if(user.password !== password){
+        if(!validpassword){
             return res.status(400).json({
                 success: false,
                 message: "password is wrong"
@@ -69,7 +85,6 @@ const loginUser = async(req,res)=>{
             user:{
                 id: user._id,
                 name: user.name,
-                password: user.password,
                 email: user.email,
                 age: user.age    
             }

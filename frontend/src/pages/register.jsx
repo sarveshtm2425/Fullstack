@@ -11,7 +11,7 @@ function Register() {
     })
     const onSubmit1 = async (data)=>{
         try{
-            console.log(data)
+            
             const response = await API.post("/api/users/register",
                 data
             )
