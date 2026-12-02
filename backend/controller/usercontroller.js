@@ -69,12 +69,12 @@ const loginUser = async(req,res)=>{
         const {email, password}=req.body;
         const user = await User.findOne({email})
         const validpassword = await bcrypt.compare(password,user.password)
-        if(!user){
-            return res.status(400).json({
-                success : false,
-                message : "no user id found"
-            })
-        }
+        //if(!user){
+        //    return res.status(400).json({
+        //        success : false,
+        //        message : "no user id found"
+        //    })
+        //}
         if(!validpassword){
             return res.status(400).json({
                 success: false,
@@ -83,11 +83,11 @@ const loginUser = async(req,res)=>{
         }
         
         const token = jwt.sign({
-            id:user_id,
+            id:user._id,
             role:"user"
         },
         process.env.JWT_SECRET,{
-            expiresIn: process.env.JWT_SECRET
+            expiresIn: "1d"
         }
     )
 

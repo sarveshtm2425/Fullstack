@@ -8,14 +8,14 @@ const authmiddleware = async (req, res, next) => {
     const authheader = req.headers.authorization;
 
     //checking header
-    if(!authheader || !authheader.startswith("Bearer")){
+    if(!authheader || !authheader.startsWith("Bearer")){
         return res.status(400).json({
             success: false,
             message: "Access denied, Token required"
         })
     }
 
-    const token = authheader.split(" ")[1]
+    const token = authheader.split(" ")[1];
 
     const decoded = jwt.verify(
         token,
@@ -39,10 +39,14 @@ const authmiddleware = async (req, res, next) => {
     next();
 
     }catch(error){
+        
         if(error.name ==="TokenExpiredError" || error.name === "JsonWebTokenError"){
+            
+           
+            console.log(error.message);
             return res.status(401).json({
                 success: false,
-                message: "Invalid or Expired Toked"
+                message: "Invalid or Expired Token"
             })
         }
         return res.status(500).json({
@@ -53,4 +57,4 @@ const authmiddleware = async (req, res, next) => {
 
 }
 
-module.exports = authmiddleware
+module.exports = authmiddleware;
