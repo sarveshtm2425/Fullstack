@@ -9,7 +9,7 @@ connectDB()
 const userRoutes = require("./routes/userroutes")
 const authRoutes = require("./routes/authroutes")
 const errorhandling = require("./middleware/errorhandling")
-
+const ratelimit = require("./middleware/ratelimitmiddleware")
 
 
 const app = express()
@@ -36,9 +36,11 @@ const corsOptions = {
 app.use(cors(corsOptions))
 app.use(express.json())
 
-app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
+//app.use(ratelimit)
+app.use("/api/auth", ratelimit,authRoutes);
+app.use("/api/users",ratelimit, userRoutes);
 app.use(errorhandling)
+
 app.listen(5000,()=>{
     console.log("Server is running on port 5000")
     
