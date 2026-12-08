@@ -5,11 +5,13 @@ import Tasks from './pages/tasks'
 import Dashboard from './pages/dashboard'
 import Register from './pages/register'
 import Login from './pages/login'
-import Admin from './pages/Admin/Adminlayout'
 
-import Details from './pages/Admin/details'
+
+
 import Settings from './pages/Admin/settings'
 import AdminDashboard from './pages/admin/dashboard'
+import Details from './pages/admin/details'
+import Admin from './pages/admin/Adminlayout'
 
 function App() {
   
