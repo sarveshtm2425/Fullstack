@@ -8,10 +8,12 @@ import Login from './pages/login'
 
 
 
-import Settings from './pages/Admin/settings'
+
 import AdminDashboard from './pages/admin/dashboard'
 import Details from './pages/admin/details'
 import Admin from './pages/admin/Adminlayout'
+import Settings from './pages/admin/settings'
+
 
 function App() {
   
@@ -28,7 +30,7 @@ function App() {
         <Route path="/admin" element={<Admin/>}>
           <Route path="dashboard" element={<AdminDashboard/>}/>
           <Route path="details" element={<Details/>}/>
-          <Route path="settings" element={<Settings/>}/>
+          <Route path="Settings" element={<Settings/>}/>
         </Route>
       </Routes>
     </BrowserRouter>
