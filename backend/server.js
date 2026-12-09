@@ -15,7 +15,7 @@ const ratelimit = require("./middleware/ratelimitmiddleware")
 const app = express()
 
 const allowedorigins = [
-    "http://localhost:5173", "fullstack-qzw5.vercel.app"
+    "http://localhost:5173", "https://fullstack-qzw5.vercel.app"
 ]
 
 const corsOptions = {
