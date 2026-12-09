@@ -47,19 +47,15 @@ function Login() {
   };
     return ( 
     <>
-      <div>Login</div>
-      {/*}
-      <input type="email" required placeholder="Enter your email" value={email} onChange={(e)=>setEmail(e.target.value)}/>
-      <input type="password" required placeholder="Enter your password" value={pass} onChange={(e)=>{setPass(e.target.value)} }/>
-      <button type="submit" onClick={()=>console.log(email,pass)}>Submit</button>
-      <button type="submit" onClick={()=>print()}>Submit</button>
-      */}
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-400 to-pink-400 p-4">
+      <h1 className="text-2xl font-bold text-center mb-4">Login Page</h1>
       
-      <form onSubmit={handlesubmit}>
-        <input type="email" required id ="username" placeholder="Enter your email" name="email" onChange={handlechange}/>
-        <input type="password" required id = "password" placeholder="Enter your password" name="password" onChange={handlechange }/>
-        <button type="submit" >Submit</button>
+      <form onSubmit={handlesubmit} className="w-full border border-black-300 rounded xl max-w-md bg-white p-8 sm:p-8 rounded-2xl shadow-[0px_0px_25px_13px_rgba(228, 49, 199, 1)] shadow-pink-400 flex flex-col gap-1">
+        <input type="email" required id ="username" placeholder="Enter your email" name="email" onChange={handlechange} className="w-full border p-3 rounded-3xl" />
+        <input type="password" required id = "password" placeholder="Enter your password" name="password" onChange={handlechange } className="w-full border p-3 rounded-3xl" />
+        <button type="submit" className="w-full bg-pink-500 text-black p-3 rounded-4xl " >Submit</button>
       </form>
+      </div>
     </>
     
      );
