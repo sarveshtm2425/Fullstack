@@ -40,7 +40,7 @@ app.use(express.json())
 //app.use(ratelimit)
 app.use("/api/auth", ratelimit,authRoutes);
 app.use("/api/users",ratelimit, userRoutes);
-app.use("/api/tasks", ratelimit, taskRoutes);
+app.use("/api/tasks", taskRoutes);
 app.use(errorhandling)
 
 app.listen(5000,"0.0.0.0",()=>{
