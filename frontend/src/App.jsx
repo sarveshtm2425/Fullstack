@@ -5,10 +5,8 @@ import Tasks from './pages/tasks'
 import Dashboard from './pages/dashboard'
 import Register from './pages/register'
 import Login from './pages/login'
-
-
-
-
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import AdminDashboard from './pages/admin/dashboard'
 import Details from './pages/admin/details'
 import Admin from './pages/admin/Adminlayout'
@@ -21,6 +19,7 @@ function App() {
   return (
     
     <BrowserRouter>
+      <ToastContainer position="top-right" autoClose={3000}/>
       <Routes>
         <Route path="/" element={<Login/>}/>
         <Route path="/projects" element={<Projects/>}/>
