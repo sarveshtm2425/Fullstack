@@ -41,7 +41,7 @@ app.use("/api/auth", ratelimit,authRoutes);
 app.use("/api/users",ratelimit, userRoutes);
 app.use(errorhandling)
 
-app.listen(5000,()=>{
+app.listen(5000,"0.0.0.0",()=>{
     console.log("Server is running on port 5000")
     
 })

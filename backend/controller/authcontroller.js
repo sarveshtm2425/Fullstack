@@ -4,7 +4,7 @@ const jwt=require("jsonwebtoken")
 const dotenv=require("dotenv")
 dotenv.config()
 
-const registerUser = async(req,res) =>{
+const registerUser = async(req,res, next) =>{
     try{
         const {name, email , password, age}=req.body
 
@@ -64,7 +64,7 @@ const registerUser = async(req,res) =>{
     }
 }
 
-const loginUser = async(req,res)=>{
+const loginUser = async(req,res, next)=>{
     try{
         const {email, password}=req.body;
         const user = await User.findOne({email})
