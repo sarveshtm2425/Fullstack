@@ -9,6 +9,7 @@ connectDB()
 const userRoutes = require("./routes/userroutes")
 const authRoutes = require("./routes/authroutes")
 const taskRoutes = require("./routes/taskroutes")
+const projectRoutes = require("./routes/projectroutes");
 const errorhandling = require("./middleware/errorhandling")
 const ratelimit = require("./middleware/ratelimitmiddleware")
 
@@ -41,6 +42,7 @@ app.use(express.json())
 app.use("/api/auth", ratelimit,authRoutes);
 app.use("/api/users",ratelimit, userRoutes);
 app.use("/api/tasks", taskRoutes);
+app.use("/api/projects", projectRoutes);
 app.use(errorhandling)
 
 app.listen(5000,"0.0.0.0",()=>{
